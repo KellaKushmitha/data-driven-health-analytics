@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data-Driven Health Analytics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body class="bg-orange-50 text-gray-800 min-h-screen flex flex-col justify-between">
+
+  <!-- Header -->
+  <header class="bg-orange-600 text-white text-center py-5 shadow">
+    <h1 class="text-3xl font-bold">Data-Driven Health Analytics</h1>
+    <p class="text-lg mt-1">Predict • Analyze • Prevent</p>
+  </header>
+
+  <!-- SIGN IN / SIGN UP Section -->
+  <section id="authSection" class="flex flex-col items-center justify-center flex-grow px-4 py-6">
+    
+    <!-- Info about website -->
+    <div class="text-center max-w-2xl mb-6">
+      <h2 class="text-2xl font-bold text-orange-600 mb-2">Your Smart Health Companion</h2>
+      <p class="text-gray-700 leading-relaxed">
+        Our Data-Driven Health Analytics platform uses machine learning to evaluate your health metrics like 
+        BMI, blood pressure, glucose level, and lifestyle habits. It helps detect potential health risks early, 
+        offers personalized precautions, and promotes a healthier life through insights and data visualization.
+      </p>
+    </div>
+
+    <!-- Sign In / Sign Up Card -->
+    <div class="bg-white shadow-xl rounded-2xl p-8 w-full max-w-md">
+      <h3 class="text-2xl font-bold text-center text-orange-600 mb-6">Welcome</h3>
+
+      <!-- Signup Form -->
+      <div id="signupForm">
+        <input id="signupName" type="text" placeholder="Full Name" class="border p-2 w-full rounded mb-3" required>
+        <input id="signupEmail" type="email" placeholder="Email" class="border p-2 w-full rounded mb-3" required>
+        <input id="signupPassword" type="password" placeholder="Password" class="border p-2 w-full rounded mb-3" required>
+        <!-- set type="button" so it doesn't try to submit a form -->
+        <button id="signupBtn" type="button" class="bg-orange-600 text-white w-full py-2 rounded hover:bg-orange-700">Sign Up</button>
+        <p class="text-center text-sm mt-4">Already have an account? 
+          <span id="switchToSignIn" class="text-orange-600 cursor-pointer font-semibold">Sign In</span>
+        </p>
+      </div>
+
+      <!-- Signin Form -->
+      <div id="signinForm" class="hidden">
+        <input id="signinEmail" type="email" placeholder="Email" class="border p-2 w-full rounded mb-3" required>
+        <input id="signinPassword" type="password" placeholder="Password" class="border p-2 w-full rounded mb-3" required>
+        <!-- set type="button" so it doesn't try to submit a form -->
+        <button id="signinBtn" type="button" class="bg-orange-600 text-white w-full py-2 rounded hover:bg-orange-700">Sign In</button>
+        <p class="text-center text-sm mt-4">Don’t have an account? 
+          <span id="switchToSignUp" class="text-orange-600 cursor-pointer font-semibold">Sign Up</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Patient Form -->
+  <section id="formSection" class="hidden max-w-2xl mx-auto bg-white rounded-2xl shadow p-8 my-10">
+    <h3 class="text-2xl font-bold text-center text-orange-600 mb-6">Enter Patient Details</h3>
+    <form id="healthForm" class="space-y-4" novalidate>
+      <div>
+        <label class="block font-semibold">Full Name:</label>
+        <input type="text" id="name" class="border rounded w-full p-2" required />
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block font-semibold">Age:</label>
+          <input type="number" id="age" class="border rounded w-full p-2" min="0" required />
+        </div>
+        <div>
+          <label class="block font-semibold">Gender:</label>
+          <select id="gender" class="border rounded w-full p-2">
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block font-semibold">Weight (kg):</label>
+          <input type="number" id="weight" class="border rounded w-full p-2" min="0" step="0.1" required />
+        </div>
+        <div>
+          <label class="block font-semibold">Height (cm):</label>
+          <input type="number" id="height" class="border rounded w-full p-2" min="0" step="0.1" required />
+        </div>
+      </div>
+      <div>
+        <label class="block font-semibold">Blood Pressure (mmHg):</label>
+        <input type="number" id="bp" class="border rounded w-full p-2" min="0" />
+      </div>
+      <div>
+        <label class="block font-semibold">Glucose Level (mg/dL):</label>
+        <input type="number" id="glucose" class="border rounded w-full p-2" min="0" />
+      </div>
+      <div>
+        <label class="block font-semibold">Daily Health Activity:</label>
+        <input type="text" id="activity" placeholder="e.g. Morning walk, Yoga, Gym" class="border rounded w-full p-2" />
+      </div>
+      <div>
+        <label class="block font-semibold">Workout Time (minutes per day):</label>
+        <input type="number" id="workout" class="border rounded w-full p-2" min="0" />
+      </div>
+      <div>
+        <label class="block font-semibold">Current Health Condition:</label>
+        <select id="condition" class="border rounded w-full p-2">
+          <option value="none">None</option>
+          <option value="diabetes">Diabetes</option>
+          <option value="hypertension">Hypertension</option>
+          <option value="obesity">Obesity</option>
+          <option value="heart">Heart Disease</option>
+        </select>
+      </div>
+      <button type="submit" class="bg-orange-600 text-white w-full py-2 rounded hover:bg-orange-700">
+        Analyze Health
+      </button>
+    </form>
+  </section>
+
+  <!-- Result Section -->
+  <section id="resultSection" class="hidden max-w-3xl mx-auto bg-orange-100 p-6 rounded-2xl shadow mb-10 text-center">
+    <h3 class="text-2xl font-bold text-orange-700 mb-4">General Checkup Report</h3>
+    <p id="bmiResult" class="text-lg font-semibold mb-2"></p>
+    <p id="riskResult" class="text-xl font-bold mb-3"></p>
+    <p id="precautions" class="text-base leading-relaxed"></p>
+    <p id="prosCons" class="text-base mt-3"></p>
+  </section>
+
+  <footer class="bg-orange-600 text-white text-center py-4">
+    <p>© 2025 Data-Driven Health Analytics | Developed by [Your Name]</p>
+  </footer>
+
+  <script>
+    // Elements
+    const signupForm = document.getElementById("signupForm");
+    const signinForm = document.getElementById("signinForm");
+    const signupBtn = document.getElementById("signupBtn");
+    const signinBtn = document.getElementById("signinBtn");
+
+    // Toggle between signup/signin views
+    document.getElementById("switchToSignIn").onclick = () => {
+      signupForm.classList.add("hidden");
+      signinForm.classList.remove("hidden");
+    };
+    document.getElementById("switchToSignUp").onclick = () => {
+      signinForm.classList.add("hidden");
+      signupForm.classList.remove("hidden");
+    };
+
+    // Simulated signup (client-side only)
+    signupBtn.addEventListener("click", () => {
+      const name = document.getElementById("signupName").value.trim();
+      const email = document.getElementById("signupEmail").value.trim();
+      const pwd = document.getElementById("signupPassword").value;
+
+      if (!name || !email || !pwd) {
+        alert("Please fill all signup fields.");
+        return;
+      }
+
+      // In a real app: send to server, hash password, validate, etc.
+      alert("Signup successful! Please sign in now.");
+      signupForm.classList.add("hidden");
+      signinForm.classList.remove("hidden");
+      document.getElementById("signinEmail").value = email;
+    });
+
+    // Simulated signin (client-side only)
+    signinBtn.addEventListener("click", () => {
+      const email = document.getElementById("signinEmail").value.trim();
+      const pwd = document.getElementById("signinPassword").value;
+      if (!email || !pwd) {
+        alert("Please enter email and password to sign in.");
+        return;
+      }
+      // In a real app: verify credentials with server
+      document.getElementById("authSection").classList.add("hidden");
+      document.getElementById("formSection").classList.remove("hidden");
+      // optional: prefill name if signed up earlier (simulated)
+    });
+
+    // Health Analysis
+    document.getElementById("healthForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      // Read values
+      const weight = parseFloat(document.getElementById("weight").value);
+      const heightCm = parseFloat(document.getElementById("height").value);
+      const condition = document.getElementById("condition").value;
+
+      // Basic validation
+      if (isNaN(weight) || weight <= 0) {
+        alert("Please enter a valid weight (kg).");
+        return;
+      }
+      if (isNaN(heightCm) || heightCm <= 0) {
+        alert("Please enter a valid height (cm).");
+        return;
+      }
+
+      const heightM = heightCm / 100;
+      const bmiVal = weight / (heightM * heightM);
+      // keep numeric for comparisons, format for display
+      const bmiFormatted = bmiVal.toFixed(1);
+      let bmiStatus = "";
+      const bmiNum = parseFloat(bmiFormatted);
+
+      if (bmiNum < 18.5) bmiStatus = "Underweight";
+      else if (bmiNum < 25) bmiStatus = "Normal";
+      else if (bmiNum < 30) bmiStatus = "Overweight";
+      else bmiStatus = "Obese";
+
+      let risk = "";
+      let precautions = "";
+      let prosCons = "";
+
+      if (condition === "diabetes") {
+        risk = "⚠ Moderate to High Risk";
+        precautions = "Maintain a low-sugar diet, exercise daily, monitor blood glucose regularly.";
+        prosCons = "⚠ Alert: Ignoring diet can worsen the condition. Early management helps avoid complications.";
+      } else if (condition === "hypertension") {
+        risk = "⚠ High Blood Pressure Detected";
+        precautions = "Avoid excess salt, manage stress, and follow prescribed medication.";
+        prosCons = "⚠ Alert: Untreated high BP may cause heart risks. Lifestyle changes can reverse early hypertension.";
+      } else if (condition === "obesity") {
+        risk = "🚨 High Health Risk";
+        precautions = "Adopt a balanced diet, reduce ultra-processed foods, and increase physical activity.";
+        prosCons = "⚠ Alert: Delays may lead to chronic illness. Weight management improves overall health.";
+      } else if (condition === "heart") {
+        risk = "🚨 High Cardiac Risk";
+        precautions = "Avoid smoking, high-fat foods; manage stress and maintain routine checkups.";
+        prosCons = "⚠ Alert: Delay increases complications. Timely care increases lifespan.";
+      } else {
+        // If no pre-existing condition, infer mild risk from BMI
+        if (bmiNum >= 30) {
+          risk = "⚠ Elevated Risk due to BMI";
+          precautions = "Weight reduction via diet & exercise. Regular health checkups recommended.";
+          prosCons = "Start a supervised lifestyle program to reduce risks.";
+        } else {
+          risk = "✅ Normal Health Status";
+          precautions = "Keep following a healthy diet and regular exercise routine.";
+          prosCons = "Excellent! Continue maintaining your lifestyle for long-term wellness.";
+        }
+      }
+
+      // Safely set display text
+      document.getElementById("bmiResult").innerText = `BMI: ${bmiFormatted} (${bmiStatus})`;
+      document.getElementById("riskResult").innerText = risk;
+      document.getElementById("precautions").innerText = `Precautions: ${precautions}`;
+      document.getElementById("prosCons").innerText = prosCons;
+
+      document.getElementById("resultSection").classList.remove("hidden");
+      // scroll to results
+      setTimeout(() => {
+        window.scrollTo({ top: document.getElementById("resultSection").offsetTop, behavior: "smooth" });
+      }, 80);
+    });
+  </script>
+</body>
+</html>
